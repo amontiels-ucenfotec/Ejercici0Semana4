@@ -1,0 +1,58 @@
+<html>
+<head>
+<title>Main.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #7a7e85;}
+.s1 { color: #bcbec4;}
+.s2 { color: #cf8e6d;}
+.s3 { color: #bcbec4;}
+.s4 { color: #6aab73;}
+.s5 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Main.java</font>
+</center></td></tr></table>
+<pre><span class="s0">//TIP To &lt;b&gt;Run&lt;/b&gt; code, press &lt;shortcut actionId=&quot;Run&quot;/&gt; or</span>
+<span class="s0">// click the &lt;icon src=&quot;AllIcons.Actions.Execute&quot;/&gt; icon in the gutter.</span>
+<span class="s2">public class </span><span class="s1">Main </span><span class="s3">{</span>
+    <span class="s2">public static void </span><span class="s1">main</span><span class="s3">(</span><span class="s1">String</span><span class="s3">[] </span><span class="s1">args</span><span class="s3">) {</span><span class="s0">// 1. Construir dos Personas</span>
+        <span class="s1">Persona persona1 </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Persona</span><span class="s3">(</span><span class="s4">&quot;Romario&quot;</span><span class="s3">, </span><span class="s4">&quot;Salas Cerdas&quot;</span><span class="s3">);</span>
+        <span class="s1">Persona persona2 </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Persona</span><span class="s3">(</span><span class="s4">&quot;Carlos&quot;</span><span class="s3">, </span><span class="s4">&quot;Pérez&quot;</span><span class="s3">);</span>
+
+        <span class="s0">// 2. Dar pasaportes con distinto estado</span>
+        <span class="s1">persona1</span><span class="s3">.</span><span class="s1">sacarPasaporte</span><span class="s3">(</span><span class="s4">&quot;12345&quot;</span><span class="s3">, </span><span class="s4">&quot;Costarricense&quot;</span><span class="s3">, </span><span class="s4">&quot;01/01/2020&quot;</span><span class="s3">, </span><span class="s4">&quot;01/01/2030&quot;</span><span class="s3">, </span><span class="s2">true</span><span class="s3">); </span><span class="s0">// Vigente</span>
+        <span class="s1">persona2</span><span class="s3">.</span><span class="s1">sacarPasaporte</span><span class="s3">(</span><span class="s4">&quot;67890&quot;</span><span class="s3">, </span><span class="s4">&quot;Costarricense&quot;</span><span class="s3">, </span><span class="s4">&quot;01/01/2010&quot;</span><span class="s3">, </span><span class="s4">&quot;01/01/2020&quot;</span><span class="s3">, </span><span class="s2">false</span><span class="s3">); </span><span class="s0">// No vigente</span>
+
+        <span class="s0">// Pruebas de vuelo (distinto resultado) [cite: 28]</span>
+        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;--- PRUEBAS DE VUELO ---&quot;</span><span class="s3">);</span>
+        <span class="s1">persona1</span><span class="s3">.</span><span class="s1">tomarVuelo</span><span class="s3">(</span><span class="s4">&quot;España&quot;</span><span class="s3">);</span>
+        <span class="s1">persona2</span><span class="s3">.</span><span class="s1">tomarVuelo</span><span class="s3">(</span><span class="s4">&quot;México&quot;</span><span class="s3">);</span>
+
+        <span class="s0">// 3. Constru una Mascota</span>
+        <span class="s1">Mascota firulais </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Mascota</span><span class="s3">(</span><span class="s4">&quot;Firulais&quot;</span><span class="s3">, </span><span class="s4">&quot;Perro&quot;</span><span class="s3">, </span><span class="s5">3</span><span class="s3">);</span>
+
+        <span class="s0">// Ambas personas tienen la misma Mascota [cite: 28]</span>
+        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;</span><span class="s2">\n</span><span class="s4">--- PRUEBAS DE MASCOTA ---&quot;</span><span class="s3">);</span>
+        <span class="s1">persona1</span><span class="s3">.</span><span class="s1">adoptarMascota</span><span class="s3">(</span><span class="s1">firulais</span><span class="s3">);</span>
+        <span class="s1">persona2</span><span class="s3">.</span><span class="s1">adoptarMascota</span><span class="s3">(</span><span class="s1">firulais</span><span class="s3">);</span>
+
+        <span class="s1">persona1</span><span class="s3">.</span><span class="s1">jugar</span><span class="s3">();</span>
+        <span class="s1">persona2</span><span class="s3">.</span><span class="s1">jugar</span><span class="s3">();</span>
+
+        <span class="s0">// 4 Constru una MaquinaSoldar</span>
+        <span class="s1">String</span><span class="s3">[] </span><span class="s1">metales </span><span class="s3">= {</span><span class="s4">&quot;hierro&quot;</span><span class="s3">, </span><span class="s4">&quot;acero&quot;</span><span class="s3">};</span>
+        <span class="s1">MaquinaSoldar maquina </span><span class="s3">= </span><span class="s2">new </span><span class="s1">MaquinaSoldar</span><span class="s3">(</span><span class="s4">&quot;Miller Electric&quot;</span><span class="s3">, </span><span class="s4">&quot;ME123X&quot;</span><span class="s3">, </span><span class="s5">1500</span><span class="s3">, </span><span class="s1">metales</span><span class="s3">);</span>
+
+        <span class="s0">// Una persona intenta soldar dos veces, con distinto resultado [cite: 28]</span>
+        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;</span><span class="s2">\n</span><span class="s4">--- PRUEBAS DE SOLDADURA ---&quot;</span><span class="s3">);</span>
+        <span class="s1">persona1</span><span class="s3">.</span><span class="s1">soldar</span><span class="s3">(</span><span class="s1">maquina</span><span class="s3">, </span><span class="s4">&quot;hierro&quot;</span><span class="s3">);  </span><span class="s0">// Debería ser exitoso</span>
+        <span class="s1">persona1</span><span class="s3">.</span><span class="s1">soldar</span><span class="s3">(</span><span class="s1">maquina</span><span class="s3">, </span><span class="s4">&quot;titanio&quot;</span><span class="s3">); </span><span class="s0">// Debería fallar</span>
+    <span class="s3">}</span>
+<span class="s3">}</span></pre>
+</body>
+</html>
